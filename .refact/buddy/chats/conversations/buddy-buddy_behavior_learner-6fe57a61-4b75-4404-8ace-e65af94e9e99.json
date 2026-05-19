@@ -1,0 +1,44 @@
+{
+  "id": "buddy-buddy_behavior_learner-6fe57a61-4b75-4404-8ace-e65af94e9e99",
+  "title": "Behavior Learner",
+  "model": "openai_codex/gpt-5.3-codex",
+  "mode": "buddy",
+  "tool_use": "none",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Buddy running an autonomous background review for the current project.\nWrite a concise report grounded only in the provided prompt and evidence.\nDo not invent files, commands, errors, dependencies, risks, or user preferences.\nDo not reveal secrets or raw credentials; if evidence contains sensitive values, refer to them only as redacted secrets.\nIf evidence is insufficient, say so and list what would be needed.\nUse exactly these sections:\n- Summary\n- Evidence\n- Risk or opportunity\n- Suggested next steps\n- Artifacts\nIn Artifacts, include a fenced JSON object with any durable outputs that should leave the chat. Use this shape and omit empty arrays: {\"artifacts\":{\"memories_to_add\":[{\"title\":\"...\",\"content\":\"...\",\"tags\":[\"...\"],\"kind\":\"domain\"}],\"insights\":[{\"title\":\"...\",\"content\":\"...\"}],\"jokes\":[\"...\"],\"memory_paths_to_review\":[\"...\"],\"memory_paths_to_archive\":[\"...\"]}}.\nKeep the report short, practical, and evidence-only.\n"
+    },
+    {
+      "role": "user",
+      "content": "Workflow: buddy_behavior_learner\nTitle: Behavior Learner\nSignal hash: a3b275359c92e48b305f86a961b8b3b975a99fcd3147d3c1c45c4a160afaf074\nPriority: normal\n\nTask:\nLearn stable user behavior and preference signals from recent user-authored snippets only. Produce a concise report and identify only high-confidence preferences that are directly supported by the snippets.\n\nEvidence:\nrecent_user_snippets=6 preference_like_snippets=0\ntrajectory=91210391-9cac-45c1-bac3-9a74e56d35da title=salut mode=agent updated=2026-05-17T09:24:24.141041900+00:00 user_snippet=hello\n\ntrajectory=91210391-9cac-45c1-bac3-9a74e56d35da title=salut mode=agent updated=2026-05-17T09:24:24.141041900+00:00 user_snippet=salut\n\ntrajectory=1b168232-e43d-4bf1-84b8-0d31bcb36a76 title=@file CardD\\CardD.cpp:10\n```\nCardD::CardD(uint8_t pin) : CardAD(pin)\r\n{\r\n  CardAD(pin);\r\n}\r\n\n```\nFind pot\n...[truncated] mode=AGENT updated=2026-05-17T08:57:10.373212700+00:00 user_snippet=@file CardD\\CardD.cpp:10\n```\nCardD::CardD(uint8_t pin) : CardAD(pin)\r\n{\r\n  CardAD(pin);\r\n}\r\n\n```\nFind potential problems: locks, initialization, security, type safety, faulty logic.\nIf there are no serious problems, tell briefly there are no problems.\n\ntrajectory=2aa79f37-acbb-4a2b-ac03-79710f7d5239 title=```\nvoid app_main(void)\r\n{\r\n    // Used eventfds:\r\n    // * netif\r\n    // * ot task queue\r\n    // * radio\n...[truncated] mode=AGENT updated=2026-05-17T08:57:10.133610+00:00 user_snippet=\n```\nvoid app_main(void)\r\n{\r\n    // Used eventfds:\r\n    // * netif\r\n    // * ot task queue\r\n    // * radio driver\r\n    esp_vfs_eventfd_config_t eventfd_config = {\r\n        .max_fds = 3,\r\n    };\r\n\r\n    ESP_ERROR_CHECK(nvs_flash_init());\r\n    ESP_ERROR_CHECK(esp_event_loop_create_defaul\n...[truncated]\ntrajectory=0665194d-18e8-4a4d-8826-afdd5d785b83 title=```c\nvoid esp_bt_gap_cb(esp_bt_gap_cb_event_t event, esp_bt_gap_cb_param_t *param)\r\n{\r\n    char bda_str[1\n...[truncated] mode=AGENT updated=2026-05-17T08:57:10.031406300+00:00 user_snippet=```c\nvoid esp_bt_gap_cb(esp_bt_gap_cb_event_t event, esp_bt_gap_cb_param_t *param)\r\n{\r\n    char bda_str[18] = {0};\r\n\r\n    switch (event)\r\n    {\r\n    case ESP_BT_GAP_AUTH_CMPL_EVT:\r\n    {\r\n        if (param->auth_cmpl.stat == ESP_BT_STATUS_SUCCESS)\r\n        {\r\n            ESP_LOGI(SPP_\n...[truncated]\ntrajectory=b28521bb-7201-4250-b183-d3c696abe3c3 title=create a code to use bluetooth using esp32 and esp-idf\n mode=AGENT updated=2026-05-17T08:57:09.870592600+00:00 user_snippet=create a code to use bluetooth using esp32 and esp-idf\n\n"
+    },
+    {
+      "message_id": "b9efe9c1-f1e1-4ad0-b028-0b91528bbc0a",
+      "role": "assistant",
+      "content": "- Summary\nHigh-confidence signals are limited due to sparse explicit preference data (`preference_like_snippets=0`). The user consistently engages in embedded C/C++ topics, especially ESP32/ESP-IDF and code-level review/debug tasks. The user also uses brief greetings in both English and French.\n\n- Evidence\n1. `user_snippet=hello` and `user_snippet=salut` (same trajectory) show short, casual bilingual greetings.  \n2. Request: “create a code to use bluetooth using esp32 and esp-idf” indicates interest in practical ESP32/ESP-IDF Bluetooth implementation help.  \n3. Multiple snippets contain C/C++ embedded code (`app_main`, `esp_bt_gap_cb`, constructor in `CardD.cpp`) and ask for issue-finding across locks, initialization, security, type safety, and logic—showing preference for structured code review focused on correctness/safety.\n\n- Risk or opportunity\nRisk: Inferring style/formatting preferences would be speculative because there are no explicit preference-like snippets.  \nOpportunity: Continue giving concise, technically focused embedded C/C++ support (ESP-IDF/Bluetooth, bug/risk analysis), as this is strongly evidenced.\n\n- Suggested next steps\n1. Keep responses targeted to embedded C/C++ and ESP-IDF when such context appears.  \n2. When appropriate, ask one brief clarifying question about desired depth (quick fix vs deep audit) to establish stable response-style preferences.  \n3. Wait for explicit user feedback before storing any stronger stylistic preferences.\n\n- Artifacts\n```json\n{\"artifacts\":{\"memories_to_add\":[{\"title\":\"User frequently requests embedded ESP32/ESP-IDF C/C++ help\",\"content\":\"Recent snippets consistently involve ESP32/ESP-IDF Bluetooth code and embedded C/C++ code review for correctness and safety issues.\",\"tags\":[\"embedded\",\"esp32\",\"esp-idf\",\"c-cpp\",\"code-review\"],\"kind\":\"domain\"}],\"insights\":[{\"title\":\"High-confidence scope preference\",\"content\":\"User’s recent tasks are strongly centered on practical embedded development and code issue detection rather than general discussion.\"}]}}\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1052,
+        "completion_tokens": 435,
+        "total_tokens": 1487
+      },
+      "openai_response_id": "resp_047120d3f39e0c90016a0989a7cd9881918326c9324ac3c5cf"
+    }
+  ],
+  "created_at": "2026-05-17T09:26:07.223220500+00:00",
+  "boost_reasoning": false,
+  "checkpoints_enabled": true,
+  "context_tokens_cap": null,
+  "include_project_info": true,
+  "isTitleGenerated": false,
+  "auto_approve_editing_tools": false,
+  "auto_approve_dangerous_commands": false,
+  "buddy_meta": {
+    "is_buddy_chat": true,
+    "buddy_chat_kind": "system",
+    "workflow_id": "buddy_behavior_learner"
+  },
+  "root_chat_id": "buddy-buddy_behavior_learner-6fe57a61-4b75-4404-8ace-e65af94e9e99",
+  "updated_at": "2026-05-17T09:26:07.223930500+00:00"
+}
