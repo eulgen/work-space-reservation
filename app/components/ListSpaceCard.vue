@@ -1,17 +1,20 @@
 <script setup lang="ts">
-	import { initialSpaces } from "~/data/spaces";
 	import { Space } from "~/types/dataTypes";
 	import { Search } from "lucide-vue-next";
 	
-
-	const emit = defineEmits(["previous-page", "next-page", "go-to-page","reset-filters"]);
+	// Emit
+	const emit = defineEmits(["previous-page", "next-page", "go-to-page","reset-filters","reserve","toggle-favorite"]);
+	// Props
 	const props = defineProps({
+		isFavorite: {
+			type: Function,
+			default: () => false
+		},
 		totalPages: Number,
 		currentPage: Number,
 		hasPrev: Boolean,
 		hasNext: Boolean,
 		paginatedItems: Array,
-		reservationValues: Object,
 	});
 </script>
 
@@ -23,6 +26,9 @@
 				v-for="space in paginatedItems as Space[]"
 				:key="space.id"
 				:space="space"
+				:isFavorite="props.isFavorite?.(space.id) || false"
+				@reserve="$emit('reserve', $event)"
+				@toggle-favorite="$emit('toggle-favorite', $event)"
 			/>
 		</div>
 		<!-- Pagination -->
@@ -32,7 +38,6 @@
 			:currentPage="props.currentPage"
 			:hasPrev="props.hasPrev"
 			:hasNext="props.hasNext"
-			:reservationValues="props.reservationValues"
 			@previous-page="
 				$emit('previous-page', props.currentPage ? props.currentPage - 1 : 1)
 			"

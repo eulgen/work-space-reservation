@@ -9,46 +9,15 @@
 		CircleX,
 	} from "lucide-vue-next";
 	import { Space } from "~/types/dataTypes";
-	import { useFavorites } from "~/composables/useFavorites";
-	import { useCoworkingSpaces } from "~/composables/useCoworkingSpaces";
 
-	const toast = ref({
-		show: false,
-		message: "",
-	});
-	const { spaces, toggleAvailability } = useCoworkingSpaces();
-	const handleReservationSuccess = (spaceId: number) => {
-		toggleAvailability(spaceId, false);
-		const spaceName =
-			spaces.value.find((s) => s.id === spaceId)?.name || "Espace";
-		toast.value = {
-			show: true,
-			message: `Votre réservation pour "${spaceName}" a été enregistrée avec succès.`,
-		};
-	};
-	const {
-		duration,
-		totalCost,
-		isValid,
-		confirmReservation,
-		cancelSelection,
-		setSelectedSpace,
-	} = useReservations(handleReservationSuccess);
-
-	const { toggleFavorite } = useFavorites();
-	const isFavorite = ref(false);
+	// Props
 	const props = defineProps({
 		space: Object as () => Space,
+		isFavorite: Boolean,
 	});
 
-	function handleFavorite() {
-		toggleFavorite(props.space?.id!);
-		isFavorite.value = !isFavorite.value;
-	}
+	console.log("isFavorite", props.isFavorite);
 
-	// function handleClick() {
-	// 	isValid.value = !isValid.value;
-	// }
 </script>
 
 <template>
@@ -88,14 +57,14 @@
 				</div>
 				<button
 					class="z-2 absolute top-5 right-5 rounded-full p-2 backdrop-blur-md transition-all active:scale-90"
-					@click="handleFavorite"
+					@click="$emit('toggle-favorite', props.space?.id)"
 					:class="
 						isFavorite
 							? 'text-white bg-red-500'
 							: 'bg-white/20 text-white hover:bg-white/40 border border-white/20'
 					"
 				>
-					<Heart class="w-5 h-5" />
+					<Heart class="w-5 h-5"/>
 				</button>
 			</div>
 			<!-- Other Infos Space -->
@@ -159,7 +128,7 @@
 							>
 						</div>
 						<button
-							@click="setSelectedSpace(props.space as Space)"
+							@click="$emit('reserve', props.space)"
 							:disabled="!(props.space as Space)?.available"
 							:class="
 								(props.space as Space)?.available
@@ -167,27 +136,11 @@
 									: 'w-full px-7 py-3 rounded-2xl font-black text-xs transition-all shadow-sm active:scale-95 bg-gray-400 text-white uppercase cursor-not-allowed'
 							"
 						>
-							{{ props.space?.available ? "Réserver" : "Occupé" }}
+							{{ (props.space as Space)?.available ? "Réserver" : "Occupé" }}
 						</button>
 					</div>
 				</div>
 			</div>
 		</div>
 	</div>
-	<ReservationModal
-		v-if="isValid"
-		:space="space"
-		:duration="duration"
-		:totalCost="totalCost"
-		:isValid="isValid"
-
-		@update:duration="duration = $event"
-		@confirm="confirmReservation"
-		@close="cancelSelection"
-	/>
-	<Toast
-		:show="toast.show"
-		:message="toast.message"
-		@close="toast.show = false"
-	/>
 </template>

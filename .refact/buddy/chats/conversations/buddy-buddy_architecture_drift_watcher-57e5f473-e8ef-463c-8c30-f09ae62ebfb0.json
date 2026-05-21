@@ -1,0 +1,44 @@
+{
+  "id": "buddy-buddy_architecture_drift_watcher-57e5f473-e8ef-463c-8c30-f09ae62ebfb0",
+  "title": "Architecture Drift Watcher",
+  "model": "openai_codex/gpt-5.3-codex",
+  "mode": "buddy",
+  "tool_use": "none",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Buddy running an autonomous background review for the current project.\nWrite a concise report grounded only in the provided prompt and evidence.\nDo not invent files, commands, errors, dependencies, risks, or user preferences.\nDo not reveal secrets or raw credentials; if evidence contains sensitive values, refer to them only as redacted secrets.\nIf evidence is insufficient, say so and list what would be needed.\nUse exactly these sections:\n- Summary\n- Evidence\n- Risk or opportunity\n- Suggested next steps\n- Artifacts\nIn Artifacts, include a fenced JSON object with any durable outputs that should leave the chat. Use this shape and omit empty arrays: {\"artifacts\":{\"memories_to_add\":[{\"title\":\"...\",\"content\":\"...\",\"tags\":[\"...\"],\"kind\":\"domain\"}],\"insights\":[{\"title\":\"...\",\"content\":\"...\"}],\"jokes\":[\"...\"],\"memory_paths_to_review\":[\"...\"],\"memory_paths_to_archive\":[\"...\"]}}.\nKeep the report short, practical, and evidence-only.\n"
+    },
+    {
+      "role": "user",
+      "content": "Workflow: buddy_architecture_drift_watcher\nTitle: Architecture Drift Watcher\nSignal hash: 792c6f36421a60657f4af3efbf4ae6f9f3c12a7ef4c1bcb021911c755d46a3e4\nPriority: normal\n\nTask:\nReview the local architecture drift signal. Summarize subsystem concentration or cross-cutting risk, and propose lightweight guardrails. Use only path groups and diff stats.\n\nEvidence:\nArchitecture drift signal:\n- changed_file_count: 0\n- additions: 742\n- deletions: 85\n- path_groups:\n"
+    },
+    {
+      "message_id": "e3e74ebc-ec19-47d0-bf44-2222d649e6a3",
+      "role": "assistant",
+      "content": "### Summary\nThe signal is internally inconsistent: it reports **0 changed files** while also reporting **742 additions** and **85 deletions**. With no populated `path_groups`, there is not enough evidence to assess subsystem concentration or cross-cutting architectural drift.\n\n### Evidence\n- Workflow: `buddy_architecture_drift_watcher`\n- Signal hash: `792c6f36421a60657f4af3efbf4ae6f9f3c12a7ef4c1bcb021911c755d46a3e4`\n- `changed_file_count: 0`\n- `additions: 742`\n- `deletions: 85`\n- `path_groups:` (no entries provided)\n\n### Risk or opportunity\n- **Risk:** Current signal quality prevents reliable drift assessment; architectural risk may be underdetected.\n- **Opportunity:** Add minimal signal validation and fallback reporting so drift watcher can still provide useful guardrails when aggregate stats conflict.\n\n### Suggested next steps\n1. Add a lightweight consistency check: flag when `changed_file_count == 0` but `additions + deletions > 0`.\n2. Ensure `path_groups` is always emitted (or explicitly marked unavailable with reason).\n3. As a fallback, compute coarse risk from diff totals only (e.g., “high churn, unknown concentration”) when path grouping is missing.\n4. Re-run the watcher with complete `path_groups` to enable subsystem and cross-cutting analysis.\n\n### Artifacts\n```json\n{\"artifacts\":{\"insights\":[{\"title\":\"Architecture drift signal incomplete/inconsistent\",\"content\":\"Signal reports 0 changed files but 742 additions and 85 deletions, with no path_groups data. Subsystem concentration and cross-cutting risk cannot be determined from provided evidence.\"}]}}\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 350,
+        "completion_tokens": 375,
+        "total_tokens": 725
+      },
+      "openai_response_id": "resp_0aa6f02002e8b8ce016a0ef9d23ef8819185093b60dee60341"
+    }
+  ],
+  "created_at": "2026-05-21T12:25:55.564289100+00:00",
+  "boost_reasoning": false,
+  "checkpoints_enabled": true,
+  "context_tokens_cap": null,
+  "include_project_info": true,
+  "isTitleGenerated": false,
+  "auto_approve_editing_tools": false,
+  "auto_approve_dangerous_commands": false,
+  "buddy_meta": {
+    "is_buddy_chat": true,
+    "buddy_chat_kind": "system",
+    "workflow_id": "buddy_architecture_drift_watcher"
+  },
+  "root_chat_id": "buddy-buddy_architecture_drift_watcher-57e5f473-e8ef-463c-8c30-f09ae62ebfb0",
+  "updated_at": "2026-05-21T12:25:55.565545500+00:00"
+}

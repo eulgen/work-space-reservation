@@ -1,0 +1,44 @@
+{
+  "id": "buddy-buddy_docs_gardener-85aefd3b-4d52-484e-bac3-bdf342453d2d",
+  "title": "Docs Gardener",
+  "model": "openai_codex/gpt-5.3-codex",
+  "mode": "buddy",
+  "tool_use": "none",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Buddy running an autonomous background review for the current project.\nWrite a concise report grounded only in the provided prompt and evidence.\nDo not invent files, commands, errors, dependencies, risks, or user preferences.\nDo not reveal secrets or raw credentials; if evidence contains sensitive values, refer to them only as redacted secrets.\nIf evidence is insufficient, say so and list what would be needed.\nUse exactly these sections:\n- Summary\n- Evidence\n- Risk or opportunity\n- Suggested next steps\n- Artifacts\nIn Artifacts, include a fenced JSON object with any durable outputs that should leave the chat. Use this shape and omit empty arrays: {\"artifacts\":{\"memories_to_add\":[{\"title\":\"...\",\"content\":\"...\",\"tags\":[\"...\"],\"kind\":\"domain\"}],\"insights\":[{\"title\":\"...\",\"content\":\"...\"}],\"jokes\":[\"...\"],\"memory_paths_to_review\":[\"...\"],\"memory_paths_to_archive\":[\"...\"]}}.\nKeep the report short, practical, and evidence-only.\n"
+    },
+    {
+      "role": "user",
+      "content": "Workflow: buddy_docs_gardener\nTitle: Docs Gardener\nSignal hash: a97699dc3d449a6ad1b3af58baeafc346d4cfb4e469e612394d6a6b0845f68e2\nPriority: normal\n\nTask:\nReview the documentation signal. Suggest whether README, AGENTS, or docs should be updated based only on changed path categories and docs presence.\n\nEvidence:\nDocs signal:\n- has_readme: true\n- has_agents: false\n- docs_file_count: 2\n- changed_code_path_count: 0\n- changed_doc_path_count: 0\n- changed_code_paths:\n- changed_doc_paths:\n"
+    },
+    {
+      "message_id": "7c8aa027-8853-435c-a4b1-5f481c5a97ba",
+      "role": "assistant",
+      "content": "- Summary\nNo documentation updates are indicated by this signal. There are no changed code paths and no changed doc paths.\n\n- Evidence\n`has_readme: true`, `has_agents: false`, `docs_file_count: 2`, `changed_code_path_count: 0`, `changed_doc_path_count: 0`, with no listed changed paths.\n\n- Risk or opportunity\nLow risk. With no detected changes, updating README, AGENTS, or docs is not warranted from this evidence alone.  \nOpportunity: AGENTS is currently absent (`has_agents: false`), so adding one could improve contributor/agent guidance if your project expects autonomous agents.\n\n- Suggested next steps\nNo action required for this signal.  \nOptionally consider adding an AGENTS file as a proactive documentation improvement.\n\n- Artifacts\n```json\n{\"artifacts\":{\"insights\":[{\"title\":\"Docs gardener signal indicates no update needed\",\"content\":\"No code or documentation paths changed; README/docs updates are not indicated by this signal. AGENTS file is absent and could be added optionally.\"}]}}\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 362,
+        "completion_tokens": 221,
+        "total_tokens": 583
+      },
+      "openai_response_id": "resp_07b608cc124b71fb016a0ef998a3d4819194f4add79e3066e7"
+    }
+  ],
+  "created_at": "2026-05-21T12:24:56.538654700+00:00",
+  "boost_reasoning": false,
+  "checkpoints_enabled": true,
+  "context_tokens_cap": null,
+  "include_project_info": true,
+  "isTitleGenerated": false,
+  "auto_approve_editing_tools": false,
+  "auto_approve_dangerous_commands": false,
+  "buddy_meta": {
+    "is_buddy_chat": true,
+    "buddy_chat_kind": "system",
+    "workflow_id": "buddy_docs_gardener"
+  },
+  "root_chat_id": "buddy-buddy_docs_gardener-85aefd3b-4d52-484e-bac3-bdf342453d2d",
+  "updated_at": "2026-05-21T12:24:56.539997400+00:00"
+}

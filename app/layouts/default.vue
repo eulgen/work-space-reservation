@@ -1,13 +1,14 @@
 <script setup lang="ts">
 	import { Heart, LayoutGrid, ChartPie } from "lucide-vue-next";
+	import { useFavorites } from "~/composables/useFavorites";
+
 	const currentView = ref("explore");
 	provide("currentView", currentView);
-
+	const { favoritesCount, toggleFavorite, isFavorite } = useFavorites();
+	provide("toggleFavorite", toggleFavorite);
+	provide("isFavorite", isFavorite);
 	const props = defineProps({
-		search: {
-			type: String,
-			default: "",
-		},
+		search: String,
 	});
 </script>
 
@@ -54,7 +55,7 @@
 				class="flex items-center gap-3 px-4 py-2 bg-white rounded-2xl border border-gray-100 shadow-sm"
 			>
 				<Heart class="w-4 h-4 text-orange-600" />
-				<span class="text-xs font-black">12</span>
+				<span class="text-xs font-black">{{ favoritesCount }}</span>
 			</div>
 		</nav>
 	</header>

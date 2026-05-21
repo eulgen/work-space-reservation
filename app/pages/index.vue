@@ -5,6 +5,8 @@
 	import SpaceFilters from "~/components/SpaceFilters.vue";
 	import Dashboard from "~/components/Dashboard.vue";
 
+	const toggleFavorite = inject("toggleFavorite");
+	const isFavorite = inject("isFavorite");
 	const { spaces, toggleAvailability } = useCoworkingSpaces();
 	const toast = ref({
 		show: false,
@@ -30,16 +32,6 @@
 		cancelSelection,
 		setSelectedSpace,
 	} = useReservations(handleReservationSuccess);
-
-	const reservationValues = ref({
-		toast,
-		duration,
-		totalCost,
-		isValid,
-		confirmReservation,
-		cancelSelection,
-		setSelectedSpace,
-	} as Object);
 
 	const {
 		search,
@@ -88,7 +80,6 @@
 		availabilityRate: availabilityRate.value,
 	}));
 
-	const emit = defineEmits(["history-reservation"]);
 	definePageMeta({
 		layout: "default",
 		props: {
@@ -97,15 +88,12 @@
 	});
 
 	const currentView = inject("currentView") as any;
-	watch(currentView, () => {
-		console.log("currentView : ", currentView.value);
-	});
 </script>
 
 <template>
-	<!-- <ReservationModal
+	<ReservationModal
 		v-if="isValid"
-		:space="selectedSpace"
+		:space="selectedSpace || undefined"
 		:duration="duration"
 		:totalCost="totalCost"
 		:isValid="isValid"
@@ -117,7 +105,7 @@
 		:show="toast.show"
 		:message="toast.message"
 		@close="toast.show = false"
-	/> -->
+	/>
 	<Transition
 		mode="out-in"
 		enter-active-class="transition duration-500 ease-out"
@@ -186,16 +174,19 @@
 						:has-prev="hasPrev"
 						:has-next="hasNext"
 						:paginated-items="paginatedItems"
+						:isFavorite="isFavorite as any"
+						@toggle-favorite="toggleFavorite as any"
 						@previous-page="prevPage"
 						@next-page="nextPage"
 						@go-to-page="goToPage"
 						@reset-filters="resetFilters"
+						@reserve="setSelectedSpace"
 					/>
 				</div>
 			</section>
 		</div>
 		<div v-else key="dashboard">
-			<Dashboard :stats="statsData" :history="[]" />
+			<Dashboard :stats="statsData" :history="history" />
 		</div>
 	</Transition>
 </template>
